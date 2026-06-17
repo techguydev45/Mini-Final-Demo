@@ -8,7 +8,7 @@
 
 [Demo] ===== Publishing Signup Events =====
 
-[DemoFlag] Creating signup event 1/5
+[Demo] Creating signup event 1/5
 [Demo] New user: Alice Johnson (@alice_j) <alice@example.com> via web
 [Producer] Published signup event | user_id=a1b2c3d4-... partition=0 offset=0
 
@@ -32,7 +32,7 @@
 
 [Demo] Creating signup event 2/5
 [Demo] New user: Bob Smith (@bob_smith) <bob@example.com> via mobile
-[Producer] Published signupApproval event | user_id=b2c3d4e5-... partition=1 offset=0
+[Producer] Published signup event | user_id=b2c3d4e5-... partition=1 offset=0
 
 [Consumer] Message received | partition=1 offset=0
 [Consumer] ===== User Signup Received =====
