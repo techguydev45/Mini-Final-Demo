@@ -1,0 +1,80 @@
+================================================================================
+  MINI FINAL DEMO — User Signup Event Pipeline
+  Data-Study-06-17 (DAY 34) | Topic 9
+================================================================================
+
+[Demo] ===== Consuming Signup Events =====
+[Consumer] Listening on topic 'user-signup-events' (group: signup-welcome-service)
+
+[Demo] ===== Publishing Signup Events =====
+
+[DemoFlag] Creating signup event 1/5
+[Demo] New user: Alice Johnson (@alice_j) <alice@example.com> via web
+[Producer] Published signup event | user_id=a1b2c3d4-... partition=0 offset=0
+
+[Consumer] Message received | partition=0 offset=0
+[Consumer] ===== User Signup Received =====
+[Consumer] Event Type:     USER_SIGNUP
+[Consumer] User ID:        a1b2c3d4-e5f6-7890-abcd-ef1234567890
+[Consumer] Username:       alice_j
+[Consumer] Email:          alice@example.com
+[Consumer] Full Name:      Alice Johnson
+[Consumer] Signup Source:  web
+[Consumer] Timestamp:      2026-06-17T03:45:00.123456+00:00
+[Consumer] Summary:        Alice Johnson (@alice_j) <alice@example.com> via web
+[Consumer] ================================
+[Consumer] --- Welcome Email Simulation ---
+[Consumer] To:      alice@example.com
+[Consumer] Subject: Welcome to our platform, Alice Johnson!
+[Consumer] Body:    Hi Alice Johnson, thanks for signing up as @alice_j. We are excited to have you on board.
+[Consumer] Status:  Email queued successfully
+[Consumer] ----------------------------------
+
+[Demo] Creating signup event 2/5
+[Demo] New user: Bob Smith (@bob_smith) <bob@example.com> via mobile
+[Producer] Published signupApproval event | user_id=b2c3d4e5-... partition=1 offset=0
+
+[Consumer] Message received | partition=1 offset=0
+[Consumer] ===== User Signup Received =====
+[Consumer] Event Type:     USER_SIGNUP
+[Consumer] User ID:        b2c3d4e5-f6a7-8901-bcde-f12345678901
+[Consumer] Username:       bob_smith
+[Consumer] Email:          bob@example.com
+[Consumer] Full Name:      Bob Smith
+[Consumer] Signup Source:  mobile
+[Consumer] Timestamp:      2026-06-17T03:45:01.234567890+00:00
+[Consumer] Summary:        Bob Smith (@bob_smith) <bob@example.com> via mobile
+[Consumer] ================================
+[Consumer] --- Welcome Email Simulation ---
+[Consumer] To:      bob@example.com
+[Consumer] Subject: Welcome to our platform, Bob Smith!
+[Consumer] Body:    Hi Bob Smith, thanks for signing up as @bob_smith. We are excited to have you on board.
+[Consumer] Status:  Email queued successfully
+[Consumer] ----------------------------------
+
+[Demo] Creating signup event 3/5
+[Demo] New user: Carol Davis (@carol_d) <carol@example.com> via web
+[Producer] Published signup event | user_id=c3d4e5f6-... partition=2 offset=0
+... (Carol Davis processed with welcome email)
+
+[Demo] Creating signup event 4/5
+[Demo] New user: Daniel Kim (@daniel_k) <daniel@example.com> via referral
+[Producer] Published signup event | user_id=d4e5f6a7-... partition=0 offset=1
+... (Daniel Kim processed with welcome email)
+
+[Demo] Creating signup event 5/5
+[Demo] New user: Emma Wilson (@emma_w) <emma@example.com> via web
+[Producer] Published signup event | user_id=e5f6a7b8-... partition=1 offset=1
+... (Emma Wilson processed with welcome email)
+
+[Demo] All signup events published.
+
+[Consumer] Processed 5 message(s). Stopping.
+
+[Demo] Consumer finished. Total processed: 5
+
+[Demo] Pipeline demo completed successfully.
+
+================================================================================
+  RESULT: 5 users signed up, 5 events consumed, 5 welcome emails simulated
+================================================================================
